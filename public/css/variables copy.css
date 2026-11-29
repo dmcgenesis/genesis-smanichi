@@ -1,0 +1,127 @@
+/* ===== CSS VARIABLES - DESIGN SYSTEM ===== */
+:root {
+  /* ===== COLOR PALETTE ===== */
+  /* Primary Colors */
+  --color-primary: #ff9b17;
+  --color-primary-light: #fcb454;
+  --color-primary-lighter: #fff085;
+  --color-primary-dark: #e68a15;
+
+  /* Background Colors */
+  --color-bg-dark: #1b1919;
+  --color-bg-medium: #282828;
+
+  /* Text Colors */
+  --color-text-primary: #f0ece2;
+  --color-text-secondary: rgba(240, 236, 226, 0.9);
+  --color-text-muted: rgba(240, 236, 226, 0.6);
+
+  /* Glass Effect */
+  --glass-bg: rgba(4, 49, 79, 0.1);
+  --glass-bg-strong: rgba(4, 49, 79, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+
+  /* ===== SPACING ===== */
+  --spacing-xs: 0.5rem; /* 8px */
+  --spacing-sm: 1rem; /* 16px */
+  --spacing-md: 1.5rem; /* 24px */
+  --spacing-lg: 2rem; /* 32px */
+  --spacing-xl: 3rem; /* 48px */
+  --spacing-2xl: 4rem; /* 64px */
+  --spacing-3xl: 5rem; /* 80px */
+
+  /* ===== TYPOGRAPHY ===== */
+  /* Font Families */
+  --font-primary: "Montserrat", sans-serif;
+  --font-secondary: "Poppins", sans-serif;
+  --font-nav: "Urbanist", sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 2rem; /* 32px */
+  --text-4xl: 2.5rem; /* 40px */
+  --text-5xl: 3rem; /* 48px */
+  --text-6xl: 3.5rem; /* 56px */
+  --text-7xl: 4rem; /* 64px */
+
+  /* Font Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ===== BORDERS & RADIUS ===== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 25px;
+  --radius-full: 50%;
+
+  /* ===== SHADOWS ===== */
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.37);
+  --shadow-xl: 0 15px 50px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(255, 155, 23, 0.5);
+  --shadow-glow-strong: 0 0 30px rgba(255, 155, 23, 0.8);
+
+  /* ===== GRADIENTS ===== */
+  --gradient-primary: linear-gradient(90deg, #ff9b17, #fcb454, #fff085);
+  --gradient-bg: linear-gradient(
+    to bottom right,
+    #04314f 1%,
+    #19364a 10%,
+    #1b1919 100%
+  );
+  --gradient-overlay: linear-gradient(
+    135deg,
+    rgba(255, 155, 23, 0.05) 0%,
+    rgba(252, 180, 84, 0.03) 100%
+  );
+  --gradient-glass: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(255, 255, 255, 0)
+  );
+
+  /* ===== TRANSITIONS ===== */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-cubic: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ===== BLUR ===== */
+  --blur-sm: blur(10px);
+  --blur-md: blur(20px);
+  --blur-lg: blur(30px);
+  --blur-xl: blur(40px);
+
+  /* ===== Z-INDEX ===== */
+  --z-dropdown: 10;
+  --z-sticky: 100;
+  --z-fixed: 1000;
+  --z-modal: 9999;
+
+  /* ===== BREAKPOINTS (for reference) ===== */
+  --breakpoint-xs: 414px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+}
+
+/* Dark Theme Variables (Optional - for future dark mode) */
+[data-theme="dark"] {
+  --color-bg-dark: #0a0a0a;
+  --color-bg-medium: #1a1a1a;
+  --color-text-primary: #ffffff;
+}

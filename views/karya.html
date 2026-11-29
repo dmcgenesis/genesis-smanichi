@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbf7f0">
+    <title>Kumpulan Karya | Genesis Smanichi</title>
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+<body class="works-page" x-data="worksPage()">
+    <header>
+        <nav class="navbar works-navbar">
+            <a class="logo-nav" href="/" aria-label="Kembali ke beranda Genesis">
+                <img src="/image/genesis-logo.png" alt="Logo Genesis">
+            </a>
+            <div class="works-nav-actions">
+                <a class="works-back-link" href="/#karya"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Beranda</a>
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode gelap" title="Ganti tema">
+                    <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                    <span class="theme-toggle-label">Gelap</span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main class="karya works-page-section">
+        <div class="container-karya">
+            <div class="karya-header works-page-header">
+                <span class="section-label">PORTOFOLIO GENESIS</span>
+                <h1 class="karya-title">Kumpulan <span class="highlight">Karya</span></h1>
+                <p class="karya-subtitle">Jelajahi karya ilmiah dan poster hasil riset serta kreativitas anggota Genesis Smanichi.</p>
+                <p class="works-count" x-text="filteredKarya.length + ' karya'" aria-live="polite"></p>
+            </div>
+
+            <div class="works-tools">
+                <label class="works-search">
+                    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                    <input type="search" x-model="searchQuery" placeholder="Cari judul, lomba, atau tahun..." aria-label="Cari karya">
+                </label>
+                <div class="works-filters" aria-label="Filter kategori karya">
+                    <button type="button" :class="{ 'is-active': activeCategory === 'semua' }" @click="activeCategory = 'semua'">Semua</button>
+                    <button type="button" :class="{ 'is-active': activeCategory === 'ilmiah' }" @click="activeCategory = 'ilmiah'">Karya ilmiah</button>
+                    <button type="button" :class="{ 'is-active': activeCategory === 'poster' }" @click="activeCategory = 'poster'">Poster</button>
+                </div>
+            </div>
+
+            <div class="karya-gallery works-gallery">
+                <template x-for="item in filteredKarya" :key="item.id">
+                    <article class="karya-card">
+                        <div class="karya-card-image" @click="openDetail(item)" role="button" tabindex="0" @keydown.enter="openDetail(item)" :aria-label="'Lihat detail ' + item.title">
+                            <img :src="item.thumbnail" :alt="item.title" loading="lazy">
+                            <div class="karya-card-overlay">
+                                <button class="btn-view" type="button" @click.stop="openDetail(item)">
+                                    <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                                    <span>Lihat Detail</span>
+                                </button>
+                            </div>
+                            <div class="category-badge" :class="item.category">
+                                <i :class="item.category === 'ilmiah' ? 'fa-solid fa-flask' : 'fa-regular fa-image'" aria-hidden="true"></i>
+                                <span x-text="item.category === 'ilmiah' ? 'Karya Ilmiah' : 'Poster'"></span>
+                            </div>
+                            <div class="achievement-badge">
+                                <i class="fa-solid fa-trophy" aria-hidden="true"></i>
+                                <span x-text="item.achievement"></span>
+                            </div>
+                        </div>
+                        <div class="karya-card-content">
+                            <h2 x-text="item.title"></h2>
+                            <p class="karya-event"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span x-text="item.event + ' ' + item.year"></span></p>
+                            <p class="karya-description" x-text="item.description"></p>
+                            <button class="karya-preview-detail" type="button" @click="openDetail(item)">
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Lihat Detail
+                            </button>
+                            <div class="karya-card-footer">
+                                <span class="price-value">Untuk akses karya berbayar</span>
+                                <a :href="item.whatsappLink" target="_blank" rel="noopener noreferrer" class="btn-order">
+                                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Pesan</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </template>
+                <div class="works-empty" x-show="filteredKarya.length === 0">
+                    <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+                    <p>Karya tidak ditemukan. Coba kata kunci atau kategori lain.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div class="lightbox-modal works-detail-modal" x-show="lightboxOpen" x-transition.opacity @click.self="closeDetail()" @keydown.escape.window="closeDetail()" style="display:none">
+        <div class="lightbox-container" x-show="selectedKarya" x-transition>
+            <button class="lightbox-close" type="button" @click="closeDetail()" aria-label="Tutup detail"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+            <template x-if="selectedKarya">
+                <div class="lightbox-content-wrapper">
+                    <div class="lightbox-image"><img :src="selectedKarya.image" :alt="selectedKarya.title"></div>
+                    <div class="lightbox-details">
+                        <div class="lightbox-badges">
+                            <span class="badge" :class="selectedKarya.category" x-text="selectedKarya.category === 'ilmiah' ? 'Karya Ilmiah' : 'Poster'"></span>
+                            <span class="badge achievement" x-text="selectedKarya.achievement"></span>
+                        </div>
+                        <h2 x-text="selectedKarya.title"></h2>
+                        <div class="lightbox-meta">
+                            <div class="meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span x-text="selectedKarya.event"></span></div>
+                            <div class="meta-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><span x-text="selectedKarya.year"></span></div>
+                        </div>
+                        <p class="lightbox-description" x-text="selectedKarya.description"></p>
+                        <div class="lightbox-footer">
+                            <span class="price-label">Untuk akses karya berbayar</span>
+                            <a class="btn-whatsapp" :href="selectedKarya.whatsappLink" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+
+    <script>
+        function worksPage() {
+            return {
+                karya: [], searchQuery: '', activeCategory: 'semua', lightboxOpen: false, selectedKarya: null,
+                get filteredKarya() {
+                    const query = this.searchQuery.trim().toLowerCase();
+                    return this.karya.filter(item => {
+                        const categoryMatches = this.activeCategory === 'semua' || item.category === this.activeCategory;
+                        const textMatches = !query || `${item.title} ${item.event} ${item.year} ${item.description}`.toLowerCase().includes(query);
+                        return categoryMatches && textMatches;
+                    });
+                },
+                async init() {
+                    try {
+                        const response = await fetch('/data/karya.json');
+                        if (!response.ok) throw new Error('Data karya tidak dapat dimuat');
+                        const data = await response.json();
+                        this.karya = data.karya || [];
+                    } catch (error) { console.error(error); }
+                },
+                openDetail(item) { this.selectedKarya = item; this.lightboxOpen = true; document.body.style.overflow = 'hidden'; },
+                closeDetail() { this.lightboxOpen = false; this.selectedKarya = null; document.body.style.overflow = ''; }
+            };
+        }
+
+        (() => {
+            const toggle = document.getElementById('theme-toggle');
+            const icon = toggle.querySelector('i');
+            const label = toggle.querySelector('.theme-toggle-label');
+            const theme = localStorage.getItem('genesis-theme') === 'dark' ? 'dark' : 'light';
+            const applyTheme = value => {
+                document.documentElement.dataset.theme = value;
+                const dark = value === 'dark';
+                icon.className = dark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+                label.textContent = dark ? 'Terang' : 'Gelap';
+                toggle.setAttribute('aria-label', dark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+                document.querySelector('meta[name="theme-color"]').content = dark ? '#182b42' : '#fbf7f0';
+            };
+            applyTheme(theme);
+            toggle.addEventListener('click', () => {
+                const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                localStorage.setItem('genesis-theme', next);
+                applyTheme(next);
+            });
+        })();
+    </script>
+</body>
+</html>

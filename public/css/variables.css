@@ -1,0 +1,188 @@
+/* ===== CSS VARIABLES - DESIGN SYSTEM ===== */
+/* Genesis Blue Theme - Inspired by Logo */
+:root {
+  /* ===== COLOR PALETTE ===== */
+  /* Primary Colors - Blue Palette */
+  --color-primary: #0066cc; /* Bright Blue - Main brand color */
+  --color-primary-light: #3399ff; /* Light Blue - Hover states */
+  --color-primary-lighter: #66b3ff; /* Sky Blue - Subtle accents */
+  --color-primary-dark: #004c99; /* Deep Blue - Active states */
+
+  /* Accent Colors - Red (dari logo Genesis) */
+  --color-accent: #e63946; /* Genesis Red - CTA, important elements */
+  --color-accent-light: #ff6b78; /* Light Red - Hover accents */
+  --color-accent-dark: #c62828; /* Dark Red - Active accents */
+
+  /* Background Colors - Navy Blue Theme */
+  --color-bg-primary: #001f3f; /* Navy (seperti logo background) */
+  --color-bg-secondary: #003366; /* Dark Blue - Cards, sections */
+  --color-bg-dark: #000814; /* Almost Black - Deep backgrounds */
+  --color-bg-medium: #001d3d; /* Medium Navy - Overlays */
+
+  /* Text Colors */
+  --color-text-primary: #f8f9fa; /* Near White - Main text */
+  --color-text-secondary: rgba(248, 249, 250, 0.9); /* Secondary text */
+  --color-text-muted: rgba(248, 249, 250, 0.6); /* Muted text */
+  --color-text-blue: #66b3ff; /* Blue text for links */
+
+  /* Glass Effect - Blue Tint Glassmorphism */
+  --glass-bg: rgba(0, 102, 204, 0.1); /* Light glass */
+  --glass-bg-strong: rgba(0, 102, 204, 0.15); /* Strong glass */
+  --glass-bg-card: rgba(0, 51, 102, 0.2); /* Card glass */
+  --glass-border: rgba(102, 179, 255, 0.15); /* Glass border */
+  --glass-border-strong: rgba(102, 179, 255, 0.25); /* Strong border */
+  --glass-shadow: 0 8px 32px rgba(0, 31, 63, 0.4); /* Glass shadow */
+
+  /* ===== SPACING ===== */
+  --spacing-xs: 0.5rem; /* 8px */
+  --spacing-sm: 1rem; /* 16px */
+  --spacing-md: 1.5rem; /* 24px */
+  --spacing-lg: 2rem; /* 32px */
+  --spacing-xl: 3rem; /* 48px */
+  --spacing-2xl: 4rem; /* 64px */
+  --spacing-3xl: 5rem; /* 80px */
+
+  /* ===== TYPOGRAPHY ===== */
+  /* Font Families */
+  --font-primary: "Montserrat", sans-serif;
+  --font-secondary: "Poppins", sans-serif;
+  --font-nav: "Urbanist", sans-serif;
+
+  /* Font Sizes */
+  --text-xs: 0.75rem; /* 12px */
+  --text-sm: 0.875rem; /* 14px */
+  --text-base: 1rem; /* 16px */
+  --text-lg: 1.125rem; /* 18px */
+  --text-xl: 1.25rem; /* 20px */
+  --text-2xl: 1.5rem; /* 24px */
+  --text-3xl: 2rem; /* 32px */
+  --text-4xl: 2.5rem; /* 40px */
+  --text-5xl: 3rem; /* 48px */
+  --text-6xl: 3.5rem; /* 56px */
+  --text-7xl: 4rem; /* 64px */
+
+  /* Font Weights */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+
+  /* ===== BORDERS & RADIUS ===== */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 25px;
+  --radius-full: 50%;
+
+  /* ===== SHADOWS ===== */
+  --shadow-sm: 0 2px 10px rgba(0, 31, 63, 0.15);
+  --shadow-md: 0 4px 20px rgba(0, 31, 63, 0.25);
+  --shadow-lg: 0 8px 32px rgba(0, 31, 63, 0.4);
+  --shadow-xl: 0 15px 50px rgba(0, 31, 63, 0.5);
+  --shadow-glow: 0 0 20px rgba(0, 102, 204, 0.6); /* Blue glow */
+  --shadow-glow-strong: 0 0 30px rgba(0, 102, 204, 0.9); /* Strong blue glow */
+  --shadow-accent-glow: 0 0 20px rgba(230, 57, 70, 0.6); /* Red accent glow */
+
+  /* ===== GRADIENTS ===== */
+  --gradient-primary: linear-gradient(
+    135deg,
+    #0066cc 0%,
+    #3399ff 50%,
+    #66b3ff 100%
+  );
+  --gradient-accent: linear-gradient(
+    120deg,
+    var(--color-primary) 0%,
+    var(--color-primary-dark) 100%
+  );
+
+  --gradient-bg: linear-gradient(
+    135deg,
+    #000814 0%,
+    #001f3f 25%,
+    #003366 50%,
+    #001d3d 100%
+  );
+
+  --gradient-bg-alt: linear-gradient(
+    to bottom right,
+    #001f3f 0%,
+    #002b5c 50%,
+    #000814 100%
+  );
+
+  --gradient-overlay: linear-gradient(
+    135deg,
+    rgba(0, 102, 204, 0.1) 0%,
+    rgba(51, 153, 255, 0.05) 100%
+  );
+
+  --gradient-glass: linear-gradient(
+    135deg,
+    rgba(102, 179, 255, 0.15) 0%,
+    rgba(102, 179, 255, 0) 100%
+  );
+
+  --gradient-card: linear-gradient(
+    135deg,
+    rgba(0, 51, 102, 0.3) 0%,
+    rgba(0, 102, 204, 0.1) 100%
+  );
+
+  /* ===== TRANSITIONS ===== */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-cubic: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* ===== BLUR ===== */
+  --blur-sm: blur(10px);
+  --blur-md: blur(20px);
+  --blur-lg: blur(30px);
+  --blur-xl: blur(40px);
+
+  /* ===== Z-INDEX ===== */
+  --z-dropdown: 10;
+  --z-sticky: 100;
+  --z-fixed: 1000;
+  --z-modal: 9999;
+
+  /* ===== BREAKPOINTS (for reference) ===== */
+  --breakpoint-xs: 414px;
+  --breakpoint-sm: 576px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1200px;
+}
+
+/* ===== ALTERNATIVE THEME - Cyan Modern (Optional) ===== */
+/* Uncomment untuk menggunakan Cyan theme */
+
+/* :root {
+  --color-primary: #00d9ff;
+  --color-primary-light: #5dfdff;
+  --color-primary-lighter: #a8e6ff;
+  --color-primary-dark: #00a8cc;
+
+  --color-accent: #0066ff;
+  --color-accent-light: #4d94ff;
+  --color-accent-dark: #0047b3;
+
+  --glass-bg: rgba(0, 217, 255, 0.08);
+  --glass-bg-strong: rgba(0, 217, 255, 0.12);
+  --glass-border: rgba(93, 253, 255, 0.15);
+
+  --shadow-glow: 0 0 20px rgba(0, 217, 255, 0.6);
+  --shadow-glow-strong: 0 0 30px rgba(0, 217, 255, 0.9);
+} */
+
+/* Dark Theme Enhancement (Optional - for future dark mode toggle) */
+[data-theme="dark"] {
+  --color-bg-dark: #000000;
+  --color-bg-medium: #0a0a0a;
+  --color-text-primary: #ffffff;
+  --glass-bg: rgba(0, 102, 204, 0.15);
+}

@@ -1,0 +1,487 @@
+.sejarah {
+  width: 100%;
+  min-height: 100vh;
+  padding: var(--spacing-3xl) 0;
+  background: #003366;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated background particles (optional) */
+.sejarah::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image:
+    radial-gradient(
+      circle at 20% 50%,
+      rgba(0, 102, 204, 0.05) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(102, 179, 255, 0.05) 0%,
+      transparent 50%
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container-sejarah {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-lg);
+  display: grid;
+  grid-template-columns: 40% 60%;
+  gap: var(--spacing-2xl);
+  align-items: start;
+  position: relative;
+  z-index: 1;
+}
+
+.sejarah-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-left: var(--spacing-2xl);
+  position: relative;
+  position: sticky;
+  top: 100px;
+}
+
+.sejarah-logo-wrapper {
+  position: relative;
+  width: 380px;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+.sejarah-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 50px rgba(0, 102, 204, 0.5));
+  position: relative;
+  z-index: 2;
+}
+
+/* Animated glow effect */
+.logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(
+    circle,
+    rgba(0, 102, 204, 0.3) 0%,
+    rgba(0, 102, 204, 0.1) 40%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  animation: pulse 4s ease-in-out infinite;
+  z-index: 1;
+}
+
+.status-text {
+  margin-top: var(--spacing-xl);
+  font-family: "Courier New", monospace;
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  letter-spacing: 2px;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  backdrop-filter: var(--blur-md);
+}
+
+.status-online {
+  color: #4caf50;
+  font-weight: var(--weight-bold);
+  text-shadow: 0 0 10px rgba(76, 175, 80, 0.8);
+}
+
+.sejarah-content {
+  padding-right: var(--spacing-2xl);
+}
+
+/* Small header label */
+.sejarah-header {
+  margin-bottom: var(--spacing-md);
+}
+
+.section-label {
+  font-family: var(--font-secondary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-primary-light);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  position: relative;
+  padding-left: var(--spacing-lg);
+}
+
+.section-label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 2px;
+  background: var(--gradient-primary);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Main title */
+.sejarah-title {
+  font-family: var(--font-primary);
+  font-size: 52px;
+  font-weight: var(--weight-extrabold);
+  color: var(--color-text-primary);
+  margin-bottom: var(--spacing-lg);
+  line-height: 1.2;
+}
+
+.sejarah-title .highlight {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Description text */
+.sejarah-description {
+  font-family: var(--font-secondary);
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--color-text-secondary);
+  margin-bottom: var(--spacing-xl);
+  text-align: justify;
+  max-width: 100%;
+}
+
+.sejarah-description strong {
+  color: var(--color-primary-light);
+  font-weight: var(--weight-semibold);
+}
+
+/* ===== INFO CARDS GRID ===== */
+.sejarah-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+  margin-bottom: var(--spacing-xl);
+}
+
+.info-card {
+  background: var(--glass-bg-card);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  backdrop-filter: var(--blur-md);
+  transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+  min-height: 50px;
+}
+
+.info-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+}
+
+.info-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-glow);
+}
+
+.info-card:hover::before {
+  opacity: 1;
+}
+
+.info-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  background: var(--gradient-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.info-icon i {
+  font-size: var(--text-xl);
+  color: white;
+}
+
+.info-content h3 {
+  font-family: var(--font-primary);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-muted);
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.info-content p {
+  font-family: var(--font-secondary);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+/* ===== SLOGAN BOX ===== */
+.slogan-box {
+  background: linear-gradient(
+    135deg,
+    var(--glass-bg-card),
+    var(--glass-bg-strong)
+  );
+  border: 1px solid var(--glass-border-strong);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-lg);
+  backdrop-filter: var(--blur-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.slogan-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 102, 204, 0.1) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.slogan-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+.slogan-header i {
+  font-size: var(--text-xl);
+  color: var(--color-primary-light);
+}
+
+.slogan-header h3 {
+  font-family: var(--font-primary);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-bold);
+  color: var(--color-text-primary);
+}
+
+.slogan-box p {
+  font-family: var(--font-secondary);
+  font-size: var(--text-base);
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  position: relative;
+  z-index: 1;
+  font-style: italic;
+}
+
+.slogan-box strong {
+  color: var(--color-primary-light);
+  font-weight: var(--weight-bold);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.8;
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1200px) {
+  .container-sejarah {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-2xl);
+  }
+
+  .sejarah-visual {
+    order: 1;
+    padding: var(--spacing-xl);
+  }
+
+  .sejarah-content {
+    padding: 0;
+  }
+
+  .sejarah-logo-wrapper {
+    width: 350px;
+    height: 350px;
+  }
+
+  .logo-glow {
+    width: 400px;
+    height: 400px;
+  }
+
+  .sejarah-content {
+    order: 2;
+  }
+
+  .sejarah-title {
+    font-size: var(--text-5xl);
+  }
+}
+
+@media (max-width: 768px) {
+  .sejarah {
+    padding: var(--spacing-2xl) 0;
+  }
+
+  .container-sejarah {
+    padding: 0 var(--spacing-md);
+  }
+
+  .sejarah-logo-wrapper {
+    width: 280px;
+    height: 280px;
+  }
+
+  .logo-glow {
+    width: 320px;
+    height: 320px;
+  }
+
+  .sejarah-title {
+    font-size: var(--text-4xl);
+  }
+
+  .sejarah-description {
+    font-size: var(--text-base);
+    line-height: 1.7;
+  }
+
+  .sejarah-info-grid {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-sm);
+  }
+
+  .info-card {
+    padding: var(--spacing-sm);
+  }
+
+  .info-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .info-icon i {
+    font-size: var(--text-lg);
+  }
+}
+
+@media (max-width: 576px) {
+  .sejarah-logo-wrapper {
+    width: 220px;
+    height: 220px;
+  }
+
+  .logo-glow {
+    width: 260px;
+    height: 260px;
+  }
+
+  .sejarah-title {
+    font-size: var(--text-3xl);
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .sejarah-description {
+    font-size: var(--text-sm);
+  }
+
+  .slogan-box {
+    padding: var(--spacing-md);
+  }
+
+  .slogan-header h3 {
+    font-size: var(--text-lg);
+  }
+
+  .slogan-box p {
+    font-size: var(--text-sm);
+  }
+}
+
+@media (max-width: 414px) {
+  .sejarah {
+    padding: var(--spacing-xl) 0;
+  }
+
+  .sejarah-logo-wrapper {
+    width: 180px;
+    height: 180px;
+  }
+
+  .logo-glow {
+    width: 220px;
+    height: 220px;
+  }
+
+  .sejarah-title {
+    font-size: var(--text-2xl);
+  }
+
+  .status-text {
+    font-size: var(--text-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+  }
+}

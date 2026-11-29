@@ -1,0 +1,7 @@
+{
+  "watch": ["views", "public", "server.js"],
+  "ext": "js,json,html,css,ejs",
+  "ignore": ["node_modules", ".git"],
+  "delay": "1000",
+  "verbose": true
+}

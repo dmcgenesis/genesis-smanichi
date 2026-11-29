@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fbf7f0">
+    <title>Genesis Smanichi</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+    </style>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo-nav"><a href="#"><img src="image/genesis-logo.png" alt="Logo Genesis"></a></div>
+            <ul class="links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#sejarah">Sejarah</a></li>
+                <li><a href="#divisi">Divisi</a></li>
+                <li><a href="#karya">Karya</a></li>
+                <li><a href="#galeri">Galeri</a></li>
+                <li><a href="#event">Event</a></li>
+            </ul>
+            <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Aktifkan mode terang" title="Ganti tema">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+                <span class="theme-toggle-label">Terang</span>
+            </button>
+            <div class="toogle_btn" id="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+    <ul class="dropdown_menu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#sejarah">Sejarah</a></li>
+        <li><a href="#divisi">Divisi</a></li>
+        <li><a href="#karya">Karya</a></li>
+        <li><a href="#galeri">Galeri</a></li>
+        <li><a href="#event">Event</a></li>
+    </ul>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const hamburger = document.getElementById("hamburger");
+            const dropdownMenu = document.querySelector(".dropdown_menu");
+            const header = document.querySelector("header");
+            const navbar = document.querySelector(".navbar");
+
+            // Toggle dropdown menu saat hamburger diklik
+            hamburger.addEventListener("click", function (e) {
+                e.stopPropagation();
+                dropdownMenu.classList.toggle("open");
+                hamburger.classList.toggle("active");
+            });
+
+            // Tutup menu saat link di dropdown diklik
+            dropdownMenu.querySelectorAll("a").forEach(link => {
+                link.addEventListener("click", () => {
+                    dropdownMenu.classList.remove("open");
+                    hamburger.classList.remove("active");
+                });
+            });
+
+            // Tutup dropdown saat klik di luar
+            document.addEventListener("click", function (e) {
+                if (!hamburger.contains(e.target) && !dropdownMenu.contains(e.target)) {
+                    dropdownMenu.classList.remove("open");
+                    hamburger.classList.remove("active");
+                }
+            });
+
+            // Enhanced scroll behavior - navbar tetap di atas
+            window.addEventListener("scroll", function () {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+                // Tambah class scrolled untuk efek blur lebih kuat
+                if (scrollTop > 10) {
+                    header.classList.add("scrolled");
+                } else {
+                    header.classList.remove("scrolled");
+                }
+
+                // Tutup dropdown saat scroll
+                if (scrollTop > 50) {
+                    dropdownMenu.classList.remove("open");
+                    hamburger.classList.remove("active");
+                }
+            });
+
+            // Smooth scroll untuk anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        const offsetTop = target.offsetTop - 80; // Offset untuk navbar
+                        window.scrollTo({
+                            top: offsetTop,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+    <section class="home" id="home">
+        <!-- Animated Background -->
+        <div class="home-bg-animation"></div>
+
+        <div class="container-home">
+            <!-- Left: Content -->
+            <div class="home-content">
+                <!-- School Badge -->
+                <div class="school-badge">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>SMA Negeri 1 Bangli</span>
+                </div>
+
+                <!-- Main Title -->
+                <h1 class="home-title">
+                    <span class="title-line">Generation of</span>
+                    <span class="title-highlight">Young Scientist</span>
+                </h1>
+
+                <!-- Description -->
+                <p class="home-description">
+                    Selamat datang di <strong>Genesis Smanichi</strong>, kelompok ilmiah remaja yang melahirkan
+                    inovasi dan pemikir muda sebagai solusi untuk masa depan Indonesia yang lebih baik.
+                </p>
+
+                <!-- Info Stats -->
+                <div class="home-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value">2022</span>
+                            <span class="stat-label">Tahun Berdiri</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value">90+</span>
+                            <span class="stat-label">Anggota Aktif</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value">100+</span>
+                            <span class="stat-label">Jumlah Presentasi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Buttons -->
+                <div class="home-actions">
+                    <a href="#sejarah" class="btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        <span>Jelajahi Genesis</span>
+                    </a>
+                    <a href="#karya" class="btn-secondary">
+                        <i class="fas fa-book-open"></i>
+                        <span>Lihat Karya Kami</span>
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- Right: Visual Hero -->
+            <div class="home-visual">
+                <div class="hero-image-wrapper">
+                    <!-- Glow Effects -->
+                    <div class="hero-glow hero-glow-1"></div>
+                    <div class="hero-glow hero-glow-2"></div>
+
+                    <!-- Main Logo -->
+                    <img src="image/genesis-logo.png" alt="Logo Genesis" class="hero-logo">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="sejarah" id="sejarah">
+        <div class="container-sejarah">
+            <!-- Left: Logo/Illustration -->
+            <div class="sejarah-visual">
+                <div class="sejarah-logo-wrapper">
+                    <img src="image/genesis-logo.png" alt="Genesis Logo" class="sejarah-logo">
+                    <div class="logo-glow"></div>
+                </div>
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span>Status: <strong class="status-active">Aktif</strong></span>
+                </div>
+            </div>
+
+            <!-- Right: Content -->
+            <div class="sejarah-content">
+                <div class="sejarah-header">
+                    <span class="section-label">TENTANG GENESIS SMANICHI</span>
+                </div>
+
+                <h1 class="sejarah-title">
+                    Sejarah <span class="highlight">Genesis</span>
+                </h1>
+
+                <p class="sejarah-description">
+                    Genesis dibentuk pada tahun 2022. Genesis ini merupakan pengembangan dari
+                    ekstrakurikuler Kelompok Ilmiah Remaja SMA N 1 Bangli yang telah ada dari dulu.
+                    Nama Genesis memiliki arti <strong>"Permulaan"</strong> atau <strong>"Awal dari segala
+                        sesuatu"</strong>,
+                    makna ini menjadi dasar penuntun para generasi KIR genesis untuk terus melihat suatu
+                    peristiwa dari akar atau dari suatu permulaan, disamping itu harapannya Genesis ini
+                    dapat menjadi suatu permulaan untuk berkembangnya atmosfer akademik yang maksimal
+                    di SMA Negeri 1 Bangli.
+                </p>
+
+                <!-- Info Cards -->
+                <div class="sejarah-info-grid">
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Tahun Berdiri</h3>
+                            <p>2022</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Fokus Utama</h3>
+                            <p>Karya Ilmiah, Design Grafis, Public Speaking</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Slogan</h3>
+                            <p>Abhinaya Pramana Sidhi</p>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-icon">
+                            <i class="fas fa-school"></i>
+                        </div>
+                        <div class="info-content">
+                            <h3>Asal Sekolah</h3>
+                            <p>SMA Negeri 1 Bangli</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Makna Slogan -->
+                <div class="slogan-box">
+                    <div class="slogan-header">
+                        <i class="fas fa-quote-left"></i>
+                        <h3>Makna Slogan</h3>
+                    </div>
+                    <p>
+                        <strong>Abhinaya Pramana Sidhi</strong> berarti anak yang penuh semangat selalu
+                        berjuang dalam mencari ilmu pengetahuan yang berdasarkan atas kebenaran atau ilmiah.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="divisi" id="divisi">
+        <!-- Animated Background Grid -->
+        <div class="divisi-bg-grid"></div>
+
+        <div class="container-divisi">
+            <!-- Section Header -->
+            <div class="divisi-header">
+                <span class="section-label">TIM GENESIS</span>
+                <h1 class="divisi-title">
+                    Divisi
+                </h1>
+            </div>
+
+            <!-- Divisi Cards Grid -->
+            <div class="divisi-cards">
+                <!-- Card 1: RND -->
+                <div class="divisi-card">
+                    <!-- Card Glow Effect -->
+                    <div class="card-glow"></div>
+
+                    <!-- Icon Container -->
+                    <div class="divisi-icon-wrapper">
+                        <div class="icon-glow"></div>
+                        <img src="image/rnd-logo.png" alt="RND Logo" class="divisi-icon">
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="divisi-content">
+                        <div class="divisi-badge">
+                            <i class="fas fa-microscope"></i>
+                            <span>Research</span>
+                        </div>
+
+                        <h2 class="divisi-name">Research & Development</h2>
+                        <p class="divisi-abbreviation">RND</p>
+
+                        <p class="divisi-description">
+                            Divisi yang fokus pada riset dan pengembangan karya ilmiah. Terdiri dari sub-divisi
+                            Essay, Buku, dan Karya Tulis Ilmiah (KTI).
+                        </p>
+
+                        <!-- Features List -->
+                        <div class="divisi-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Essay Writing</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Book Publication</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Scientific Research</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="divisi-stats">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span class="stat-value">31</span>
+                                <span class="stat-label">Anggota</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: DMC -->
+                <div class="divisi-card">
+
+                    <!-- Card Glow Effect -->
+                    <div class="card-glow"></div>
+
+                    <!-- Icon Container -->
+                    <div class="divisi-icon-wrapper">
+                        <div class="icon-glow"></div>
+                        <img src="image/dmc-logo.png" alt="DMC Logo" class="divisi-icon">
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="divisi-content">
+                        <div class="divisi-badge">
+                            <i class="fas fa-palette"></i>
+                            <span>Creative</span>
+                        </div>
+
+                        <h2 class="divisi-name">Digital Media & Communication</h2>
+                        <p class="divisi-abbreviation">DMC</p>
+
+                        <p class="divisi-description">
+                            Divisi yang berfokus pada desain grafis, multimedia, dan komunikasi visual.
+                            Perfect untuk kreator dan desainer muda.
+                        </p>
+
+                        <!-- Features List -->
+                        <div class="divisi-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Graphic Design</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Video Editing</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Social Media</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="divisi-stats">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span class="stat-value">32</span>
+                                <span class="stat-label">Anggota</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: PS -->
+                <div class="divisi-card">
+                    <!-- Card Glow Effect -->
+                    <div class="card-glow"></div>
+
+                    <!-- Icon Container -->
+                    <div class="divisi-icon-wrapper">
+                        <div class="icon-glow"></div>
+                        <img src="image/ps-logo.png" alt="PS Logo" class="divisi-icon">
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="divisi-content">
+                        <div class="divisi-badge">
+                            <i class="fas fa-microphone"></i>
+                            <span>Speaking</span>
+                        </div>
+
+                        <h2 class="divisi-name">Public Speaking</h2>
+                        <p class="divisi-abbreviation">PS</p>
+
+                        <p class="divisi-description">
+                            Divisi yang mengasah kemampuan berbicara di depan publik, debat, dan presentasi.
+                            Untuk para komunikator handal.
+                        </p>
+
+                        <!-- Features List -->
+                        <div class="divisi-features">
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Speech Training</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Debate Skills</span>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Presentation</span>
+                            </div>
+                        </div>
+
+                        <!-- Stats -->
+                        <div class="divisi-stats">
+                            <div class="stat">
+                                <i class="fas fa-users"></i>
+                                <span class="stat-value">25</span>
+                                <span class="stat-label">Anggota</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="mentor" id="mentor">
+        <div class="container-mentor">
+            <div class="mentor-header">
+                <h1 class="mentor-title">Mentor <span class="highlight">Genesis</span></h1>
+            </div>
+
+            <article class="mentor-spotlight">
+                <div class="mentor-visual">
+                    <div class="mentor-photo-frame">
+                        <img src="image/mentor.jpeg" alt="Foto mentor Dr. I Made Arya Putra, M.Pd." class="mentor-photo"
+                            loading="lazy">
+                        <div class="mentor-photo-glow"></div>
+                    </div>
+                </div>
+
+                <div class="mentor-details">
+                    <div class="mentor-chip-row">
+                        <span class="mentor-chip"><i class="fas fa-graduation-cap"></i> Mentor</span>
+                        <span class="mentor-chip"><i class="fas fa-certificate"></i> Pembina Akademik</span>
+                    </div>
+
+                    <h3 class="mentor-name">I Wayan Januariawan, S.Pd., M.Si</h3>
+                    <p class="mentor-role">Pembina Genesis Smanichi</p>
+                </div>
+            </article>
+        </div>
+    </section>
+    <section id="karya" class="karya">
+        <div class="container-karya">
+            <!-- Section Header -->
+            <div class="karya-header">
+                <span class="section-label">SHOWCASE GENESIS</span>
+                <h1 class="karya-title">
+                    Karya <span class="highlight">Terbaik</span> Kami
+                </h1>
+                <p class="karya-subtitle">
+                    Koleksi karya ilmiah dan desain poster hasil penelitian dan kreativitas anggota Genesis
+                </p>
+            </div>
+
+            <!-- Karya Grid -->
+            <div class="karya-gallery">
+                <template x-for="item in karya" :key="item.id">
+                    <div class="karya-card" x-transition:enter="transition ease-out duration-300"
+                        x-transition:enter-start="opacity-0 transform scale-90"
+                        x-transition:enter-end="opacity-100 transform scale-100">
+
+                        <!-- Card Image -->
+                        <div class="karya-card-image" @click="openLightbox(item)">
+                            <img :src="item.thumbnail" :alt="item.title">
+                            <div class="karya-card-overlay">
+                                <button class="btn-view">
+                                    <i class="fas fa-search-plus"></i>
+                                    <span>Lihat Detail</span>
+                                </button>
+                            </div>
+
+                            <!-- Category Badge -->
+                            <div class="category-badge" :class="item.category">
+                                <i :class="item.category === 'ilmiah' ? 'fas fa-flask' : 'fas fa-image'"></i>
+                                <span x-text="item.category === 'ilmiah' ? 'Karya Ilmiah' : 'Poster'"></span>
+                            </div>
+
+                            <!-- Achievement Badge -->
+                            <div class="achievement-badge">
+                                <i class="fas fa-trophy"></i>
+                                <span x-text="item.achievement"></span>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="karya-card-content">
+                            <h3 x-text="item.title"></h3>
+                            <p class="karya-event">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span x-text="item.event + ' ' + item.year"></span>
+                            </p>
+                            <p class="karya-description" x-text="item.description"></p>
+
+                            <!-- Price & Action -->
+                            <div class="karya-card-footer">
+                                <div class="karya-price">
+                                    <span class="price-value">untuk akses karya berbayar</span>
+                                </div>
+                                <a :href="item.whatsappLink" target="_blank" class="btn-order">
+                                    <i class="fab fa-whatsapp"></i>
+                                    <span>Pesan</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </template>
+            </div>
+
+            <div class="karya-preview-shell" x-data="karyaPreview()">
+            <div class="karya-preview-grid">
+                <template x-for="item in preview" :key="item.id">
+                    <article class="karya-preview-card">
+                        <div class="karya-preview-image" role="button" tabindex="0" @click="openDetail(item)" @keydown.enter="openDetail(item)" @keydown.space.prevent="openDetail(item)" :aria-label="'Lihat detail ' + item.title">
+                            <img :src="item.thumbnail" :alt="item.title" loading="lazy">
+                            <span class="karya-preview-category" :class="item.category">
+                                <i :class="item.category === 'ilmiah' ? 'fa-solid fa-flask' : 'fa-regular fa-image'" aria-hidden="true"></i>
+                                <span x-text="item.category === 'ilmiah' ? 'Karya Ilmiah' : 'Poster'"></span>
+                            </span>
+                            <span class="karya-preview-award"><i class="fa-solid fa-trophy" aria-hidden="true"></i><span x-text="item.achievement"></span></span>
+                            <div class="karya-preview-overlay"><span><i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i> Lihat Detail</span></div>
+                        </div>
+                        <div class="karya-preview-content">
+                            <h2 x-text="item.title"></h2>
+                            <p class="karya-preview-event" x-text="item.event + ' · ' + item.year"></p>
+                            <p class="karya-preview-description" x-text="item.description"></p>
+                            <button class="karya-preview-detail" type="button" @click="openDetail(item)"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Lihat Detail</button>
+                            <div class="karya-preview-order">
+                                <span>Untuk akses karya berbayar</span>
+                                <a :href="item.whatsappLink" target="_blank" rel="noopener noreferrer" aria-label="Pesan karya ini via WhatsApp">
+                                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </template>
+            </div>
+            <div class="karya-home-cta-wrap">
+                <a class="karya-home-cta" href="/karya">
+                    <span>Lihat Selengkapnya</span>
+                    <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+            </div>
+            <div class="lightbox-modal karya-preview-modal" x-show="detailOpen" x-transition.opacity @click.self="closeDetail()" @keydown.escape.window="closeDetail()" style="display:none">
+                <div class="lightbox-container" x-show="selectedKarya" x-transition>
+                    <button class="lightbox-close" type="button" @click="closeDetail()" aria-label="Tutup detail"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                    <template x-if="selectedKarya">
+                        <div class="lightbox-content-wrapper">
+                            <div class="lightbox-image"><img :src="selectedKarya.image" :alt="selectedKarya.title"></div>
+                            <div class="lightbox-details">
+                                <div class="lightbox-badges">
+                                    <span class="badge" :class="selectedKarya.category" x-text="selectedKarya.category === 'ilmiah' ? 'Karya Ilmiah' : 'Poster'"></span>
+                                    <span class="badge achievement" x-text="selectedKarya.achievement"></span>
+                                </div>
+                                <h2 x-text="selectedKarya.title"></h2>
+                                <div class="lightbox-meta">
+                                    <div class="meta-item"><i class="fa-regular fa-calendar" aria-hidden="true"></i><span x-text="selectedKarya.event"></span></div>
+                                    <div class="meta-item"><i class="fa-regular fa-clock" aria-hidden="true"></i><span x-text="selectedKarya.year"></span></div>
+                                </div>
+                                <p class="lightbox-description" x-text="selectedKarya.description"></p>
+                                <div class="lightbox-footer">
+                                    <span class="price-label">Untuk akses karya berbayar</span>
+                                    <a class="btn-whatsapp" :href="selectedKarya.whatsappLink" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Pesan via WhatsApp</a>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal" x-show="lightboxOpen" x-transition:enter="transition ease-out duration-300"
+        x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0" @click.self="closeLightbox()" style="display: none;">
+
+        <div class="lightbox-container" x-transition:enter="transition ease-out duration-300 delay-100"
+            x-transition:enter-start="opacity-0 transform scale-90"
+            x-transition:enter-end="opacity-100 transform scale-100">
+
+            <button class="lightbox-close" @click="closeLightbox()">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <template x-if="selectedKarya">
+                <div class="lightbox-content-wrapper">
+                    <div class="lightbox-image">
+                        <img :src="selectedKarya.image" :alt="selectedKarya.title">
+                    </div>
+                    <div class="lightbox-details">
+                        <div class="lightbox-badges">
+                            <span class="badge" :class="selectedKarya.category">
+                                <i :class="selectedKarya.category === 'ilmiah' ? 'fas fa-flask' : 'fas fa-image'"></i>
+                                <span x-text="selectedKarya.category === 'ilmiah' ? 'Karya Ilmiah' : 'Poster'"></span>
+                            </span>
+                            <span class="badge achievement">
+                                <i class="fas fa-trophy"></i>
+                                <span x-text="selectedKarya.achievement"></span>
+                            </span>
+                        </div>
+
+                        <h2 x-text="selectedKarya.title"></h2>
+
+                        <div class="lightbox-meta">
+                            <div class="meta-item">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Event:</span>
+                                <strong x-text="selectedKarya.event"></strong>
+                            </div>
+                            <div class="meta-item">
+                                <i class="fas fa-clock"></i>
+                                <span>Tahun:</span>
+                                <strong x-text="selectedKarya.year"></strong>
+                            </div>
+                        </div>
+
+                        <p class="lightbox-description" x-text="selectedKarya.description"></p>
+
+                        <div class="lightbox-footer">
+                            <div class="lightbox-price">
+                                <span class="price-label">untuk akses karya berbayar</span>
+                            </div>
+                            <a :href="selectedKarya.whatsappLink" target="_blank" class="btn-whatsapp">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>Hubungi via WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+    </div>
+    <section class="galeri" id="galeri" x-data="galleryData()">
+        <div class="container-galeri">
+            <div class="galeri-header">
+                <span class="section-label">MOMENTS GENESIS</span>
+                <h1 class="galeri-title">Galeri <span class="highlight">Kegiatan</span></h1>
+                <p class="galeri-subtitle">Dokumentasi momen-momen berharga dalam perjalanan Genesis Smanichi</p>
+            </div>
+
+            <div class="galeri-group-grid">
+                <button type="button" class="gallery-group-card" @click="openModal('sertijab2026')">
+                    <h3 class="group-title">Sertijab 2026</h3>
+                    <div class="group-cover">
+                        <img src="image/galeri/Sertijab 2026/1.JPG" alt="Cover Grup Sertijab 2026" loading="lazy">
+                        <div class="group-overlay">
+                            <span><i class="fas fa-images"></i> Lihat lainnya</span>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-group-card" @click="openModal('pelatdas')">
+                    <h3 class="group-title">Pelatdas</h3>
+                    <div class="group-cover">
+                        <img src="image/galeri/Pelatdas/1.JPG" alt="Cover Grup Pelatdas" loading="lazy">
+                        <div class="group-overlay">
+                            <span><i class="fas fa-images"></i> Lihat lainnya</span>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-group-card" @click="openModal('cahaya4')">
+                    <h3 class="group-title">Cahaya 4</h3>
+                    <div class="group-cover">
+                        <img src="image/galeri/Cahaya 4/6.JPG" alt="Cover Grup Cahaya 4" loading="lazy">
+                        <div class="group-overlay">
+                            <span><i class="fas fa-images"></i> Lihat lainnya</span>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-group-card" @click="openModal('bangliriset')">
+                    <h3 class="group-title">Bangli Riset Awards</h3>
+                    <div class="group-cover">
+                        <img src="image/galeri/WhatsApp Image 2025-05-13 at 22.39.32_30ab2f55.png"
+                            alt="Cover Grup Bangli Riset Awards" loading="lazy">
+                        <div class="group-overlay">
+                            <span><i class="fas fa-images"></i> Lihat lainnya</span>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-group-card" @click="openModal('sertijab')">
+                    <h3 class="group-title">Serah Terima Jabatan</h3>
+                    <div class="group-cover">
+                        <img src="image/galeri/IMG_5508.jpg" alt="Cover Grup Serah Terima Jabatan" loading="lazy">
+                        <div class="group-overlay">
+                            <span><i class="fas fa-images"></i> Lihat lainnya</span>
+                        </div>
+                    </div>
+                </button>
+
+                <button type="button" class="gallery-group-card" @click="openModal('cahaya3')">
+                    <h3 class="group-title">Cahaya 3</h3>
+                    <div class="group-cover">
+                        <img src="image/galeri/DSC03863.jpg" alt="Cover Grup Cahaya 3" loading="lazy">
+                        <div class="group-overlay">
+                            <span><i class="fas fa-images"></i> Lihat lainnya</span>
+                        </div>
+                    </div>
+                </button>
+            </div>
+        </div>
+
+        <div class="gallery-modal" x-show="modalOpen" x-transition.opacity @click.self="closeModal()"
+            :aria-hidden="(!modalOpen).toString()" style="display: none;">
+            <button class="gallery-modal-close" @click="closeModal()" aria-label="Tutup galeri">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="gallery-modal-body">
+                <button class="gallery-nav prev" @click="prevSlide()" aria-label="Foto sebelumnya">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <div class="gallery-slider-window">
+                    <div class="gallery-slider-track" :style="`transform: translateX(-${activeIndex * 100}%);`">
+                        <template x-for="(src, index) in activeImages" :key="`${activeGroupKey}-${index}-${src}`">
+                            <div class="gallery-slide">
+                                <img :src="src" :alt="`${activeTitle} foto ${index + 1}`" loading="lazy">
+                            </div>
+                        </template>
+                    </div>
+                </div>
+
+                <button class="gallery-nav next" @click="nextSlide()" aria-label="Foto berikutnya">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="gallery-modal-info">
+                <h3 x-text="activeTitle"></h3>
+                <p x-text="activeImages.length ? `${activeIndex + 1} / ${activeImages.length}` : '0 / 0'"></p>
+            </div>
+        </div>
+    </section>
+    <section class="event" id="event">
+        <div class="container-event">
+            <div class="event-header">
+                <span class="section-label">GENESIS EVENT</span>
+                <h1 class="event-title">Genesis <span class="highlight">Event</span></h1>
+            </div>
+
+            <div class="event-grid">
+                <article class="event-card">
+                    <h3 class="event-name">Cahaya 5</h3>
+                    <div class="event-poster-wrap">
+                        <img src="image/event/cahaya-5.png" alt="Poster Event Cahaya 5" class="event-poster" loading="lazy">
+                        <a href="https://drive.google.com/drive/folders/13L44PxoArtrvuhTK6OmyDt_RyhPX6tDt"
+                            class="event-link-icon" target="_blank" rel="noopener noreferrer" aria-label="Lihat link Cahaya 5">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </article>
+                <article class="event-card">
+                    <h3 class="event-name">Cahaya 4</h3>
+                    <div class="event-poster-wrap">
+                        <img src="image/event/cahaya-4.jpeg" alt="Poster Event Cahaya 4" class="event-poster"
+                            loading="lazy">
+                        <a href="https://drive.google.com/drive/folders/1fehYKIrSh9gHJ8KeV69yKSNzZCJaYjAi"
+                            class="event-link-icon" target="_blank" aria-label="Lihat poster Cahaya 4">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </article>
+                <article class="event-card">
+                    <h3 class="event-name">Cahaya 3</h3>
+                    <div class="event-poster-wrap">
+                        <img src="image/event/cahaya-3.jpeg" alt="Poster Event Cahaya 3" class="event-poster"
+                            loading="lazy">
+                        <a href="https://drive.google.com/drive/folders/1lypFj8r8K0ThR81rWmspsK6smmxGfUwW"
+                            class="event-link-icon" target="_blank" aria-label="Lihat poster Cahaya 3">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </article>
+                <article class="event-card">
+                    <h3 class="event-name">Cahaya 2</h3>
+                    <div class="event-poster-wrap">
+                        <img src="image/event/cahaya-2.jpeg" alt="Poster Event Cahaya 2" class="event-poster" loading="lazy">
+                        <a href="image/event/cahaya-2.jpeg" class="event-link-icon" target="_blank" aria-label="Lihat poster Cahaya 2">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </article>
+                <article class="event-card">
+                    <h3 class="event-name">Cahaya 1</h3>
+                    <div class="event-poster-wrap">
+                        <img src="image/event/cahaya-1.jpeg" alt="Poster Event Cahaya 1" class="event-poster" loading="lazy">
+                        <a href="image/event/cahaya-1.jpeg" class="event-link-icon" target="_blank" aria-label="Lihat poster Cahaya 1">
+                            <i class="fas fa-link"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">
+                    <img src="image/genesis-logo.png" alt="Genesis Logo">
+                </div>
+                <p class="footer-description">
+                    Generation of young scientist merupakan ekstrakurikuler yang berfokus pada pengembangan
+                    karya ilmiah dan penelitian di SMA Negeri 1 Bangli.
+                </p>
+                <div class="social-icons">
+                    <a href="https://www.instagram.com/genesis.smanichi" target="_blank"><i
+                            class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.tiktok.com/@genesis.smanichi" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://www.facebook.com/share/1ACvcjPrGg/" target="_blank"><i
+                            class="fa-brands fa-facebook-f"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#sejarah">Sejarah</a></li>
+                    <li><a href="#divisi">Divisi</a></li>
+                    <li><a href="#galeri">Galeri</a></li>
+                    <li><a href="#karya">Karya</a></li>
+                    <li><a href="#event">Event</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Find Us</h3>
+                <address class="footer-address">
+                    <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> SMA Negeri 1 Bangli</p>
+                    <p>Jl. Brigjen Ngurah Rai No.36, Kawan, Kec. Bangli, Kabupaten Bangli, Bali 80614</p>
+                    <p>Bangli, Bali 80613</p>
+                </address>
+                <div class="footer-map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3946.3750472537217!2d115.3520907!3d-8.4628608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd219c19bfea383%3A0xee354299a3e884a3!2sSMA%20Negeri%201%20Bangli!5e0!3m2!1sid!2sid!4v1747219144441!5m2!1sid!2sid"
+                        width="100%" height="120" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <ul class="footer-contact">
+                    <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> <a
+                            href="mailto:genesissmanichi@gmail.com">genesissmanichi@gmail.com</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Genesis - SMA Negeri 1 Bangli. All Rights Reserved.</p>
+            <p>Designed by Nanda Kesumajaya &amp; Krisna Dwipayana</p>
+        </div>
+    </footer>
+    <script>
+        // Initialize Swiper
+        document.addEventListener('DOMContentLoaded', function () {
+            const swiper = new Swiper('.swiper-container', {
+                // Optional parameters
+                effect: 'coverflow',
+                grabCursor: true,
+                centeredSlides: true,
+                slidesPerView: 'auto',
+                loop: true,
+                speed: 800,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true
+                },
+                coverflowEffect: {
+                    rotate: 5,
+                    stretch: 0,
+                    depth: 100,
+                    modifier: 1,
+                    slideShadows: false
+                },
+                // Navigation buttons
+                navigation: {
+                    nextEl: '.swiper-button-next',
+                    prevEl: '.swiper-button-prev',
+                },
+                // Keyboard control
+                keyboard: {
+                    enabled: true,
+                    onlyInViewport: true,
+                },
+                // Accessibility
+                a11y: {
+                    prevSlideMessage: 'Previous slide',
+                    nextSlideMessage: 'Next slide',
+                },
+                // Responsive breakpoints
+                breakpoints: {
+                    // when window width is >= 320px
+                    320: {
+                        slidesPerView: 1
+                    },
+                    // when window width is >= 768px
+                    768: {
+                        slidesPerView: 'auto'
+                    }
+                }
+            });
+
+            // Pause autoplay on hover
+            const swiperContainer = document.querySelector('.swiper-container');
+            if (swiperContainer) {
+                swiperContainer.addEventListener('mouseenter', () => {
+                    swiper.autoplay.stop();
+                });
+                swiperContainer.addEventListener('mouseleave', () => {
+                    swiper.autoplay.start();
+                });
+            }
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const karyaItems = document.querySelectorAll('.karya-item');
+            karyaItems.forEach((item, index) => {
+                item.style.setProperty('--item-index', index);
+            });
+
+            const lightbox = document.getElementById('karya-lightbox');
+            const lightboxContainer = document.querySelector('.lightbox-container');
+            const lightboxCaption = document.querySelector('.lightbox-caption');
+            const lightboxClose = document.querySelector('.lightbox-close');
+            const lightboxPrev = document.querySelector('.lightbox-prev');
+            const lightboxNext = document.querySelector('.lightbox-next');
+
+            let currentIndex = 0;
+            const viewButtons = document.querySelectorAll('.icon-view');
+
+            function openLightbox(index) {
+                const item = karyaItems[index];
+                const src = item.getAttribute('data-src');
+                const title = item.querySelector('.karya-info h3').textContent;
+                const desc = item.querySelector('.karya-info p').textContent;
+
+                currentIndex = index;
+
+                lightboxContainer.innerHTML = '';
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = title;
+                lightboxContainer.appendChild(img);
+
+                lightboxCaption.textContent = `${title} - ${desc}`;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLightbox() {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+
+            function prevItem() {
+                let newIndex = currentIndex - 1;
+                if (newIndex < 0) newIndex = karyaItems.length - 1;
+                openLightbox(newIndex);
+            }
+
+            function nextItem() {
+                let newIndex = currentIndex + 1;
+                if (newIndex >= karyaItems.length) newIndex = 0;
+                openLightbox(newIndex);
+            }
+
+            viewButtons.forEach((btn, index) => {
+                btn.addEventListener('click', () => openLightbox(index));
+            });
+
+            lightboxClose.addEventListener('click', closeLightbox);
+            lightboxPrev.addEventListener('click', prevItem);
+            lightboxNext.addEventListener('click', nextItem);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft' && lightbox.classList.contains('active')) prevItem();
+                if (e.key === 'ArrowRight' && lightbox.classList.contains('active')) nextItem();
+            });
+        });
+    </script>
+    <script>
+        function galleryData() {
+            return {
+                galleryGroups: {
+                    sertijab2026: {
+                        title: 'Sertijab 2026',
+                        images: [
+                            'image/galeri/Sertijab 2026/1.JPG',
+                            'image/galeri/Sertijab 2026/2.JPG',
+                            'image/galeri/Sertijab 2026/3.JPG',
+                            'image/galeri/Sertijab 2026/4.JPG',
+                            'image/galeri/Sertijab 2026/5.JPG',
+                            'image/galeri/Sertijab 2026/6.JPG',
+                            'image/galeri/Sertijab 2026/7.JPG',
+                            'image/galeri/Sertijab 2026/8.JPG',
+                        ]
+                    },
+                    cahaya4: {
+                        title: 'Cahaya 4',
+                        images: [
+                            'image/galeri/Cahaya 4/1.JPG',
+                            'image/galeri/Cahaya 4/2.JPG',
+                            'image/galeri/Cahaya 4/3.JPG',
+                            'image/galeri/Cahaya 4/4.JPG',
+                            'image/galeri/Cahaya 4/5.JPG',
+                            'image/galeri/Cahaya 4/6.JPG',
+                        ]
+                    },
+                    pelatdas: {
+                        title: 'Pelatdas',
+                        images: [
+                            'image/galeri/Pelatdas/1.JPG',
+                            'image/galeri/Pelatdas/2.JPG',
+                            'image/galeri/Pelatdas/3.JPG',
+                            'image/galeri/Pelatdas/4.JPG',
+                            'image/galeri/Pelatdas/5.JPG',
+                            'image/galeri/Pelatdas/6.JPG',
+                            'image/galeri/Pelatdas/7.JPG',
+                            'image/galeri/Pelatdas/8.JPG'
+                        ]
+                    },
+                    bangliriset: {
+                        title: 'Bangli Riset Awards',
+                        images: [
+                            'image/galeri/WhatsApp Image 2025-05-13 at 22.39.32_30ab2f55.png',
+                            'image/galeri/WhatsApp Image 2025-05-13 at 22.41.38_df58c029.png'
+                        ]
+                    },
+                    sertijab: {
+                        title: 'Serah Terima Jabatan',
+                        images: [
+                            'image/galeri/IMG_5508.jpg',
+                            'image/galeri/IMG_5578.jpg',
+                            'image/galeri/IMG_5584.jpg'
+                        ]
+                    },
+                    cahaya3: {
+                        title: 'Cahaya 3',
+                        images: [
+                            'image/galeri/DSC03863.jpg',
+                            'image/galeri/DSC03876.jpg',
+                            'image/galeri/DSC07034.png',
+                            'image/galeri/DSC07073.png',
+                            'image/galeri/DSC07129.png',
+                            'image/galeri/DSC07134.png'
+                        ]
+                    }
+                },
+                modalOpen: false,
+                activeGroupKey: '',
+                activeTitle: 'Galeri',
+                activeImages: [],
+                activeIndex: 0,
+
+                openModal(groupKey) {
+                    const group = this.galleryGroups[groupKey];
+                    if (!group) return;
+
+                    this.activeGroupKey = groupKey;
+                    this.activeTitle = group.title;
+                    this.activeImages = group.images;
+                    this.activeIndex = 0;
+                    this.modalOpen = true;
+                    document.body.style.overflow = 'hidden';
+                },
+
+                closeModal() {
+                    this.modalOpen = false;
+                    document.body.style.overflow = 'auto';
+                },
+
+                nextSlide() {
+                    if (!this.activeImages.length) return;
+                    this.activeIndex = (this.activeIndex + 1) % this.activeImages.length;
+                },
+
+                prevSlide() {
+                    if (!this.activeImages.length) return;
+                    this.activeIndex = (this.activeIndex - 1 + this.activeImages.length) % this.activeImages.length;
+                },
+
+                init() {
+                    document.addEventListener('keydown', (event) => {
+                        if (!this.modalOpen) return;
+                        if (event.key === 'Escape') this.closeModal();
+                        if (event.key === 'ArrowRight') this.nextSlide();
+                        if (event.key === 'ArrowLeft') this.prevSlide();
+                    });
+                }
+            };
+        }
+    </script>
+    <!-- Alpine.js Karya Component -->
+    <script>
+        function karyaData() {
+            return {
+                karya: [],
+                lightboxOpen: false,
+                selectedKarya: null,
+
+                async init() {
+                    // Load karya data from JSON
+                    try {
+                        const response = await fetch('/data/karya.json');
+                        const data = await response.json();
+                        this.karya = data.karya;
+                    } catch (error) {
+                        console.error('Error loading karya data:', error);
+                    }
+                },
+
+                formatPrice(price) {
+                    return 'Rp ' + price.toLocaleString('id-ID');
+                },
+
+                openLightbox(karya) {
+                    this.selectedKarya = karya;
+                    this.lightboxOpen = true;
+                },
+
+                closeLightbox() {
+                    this.lightboxOpen = false;
+                    this.selectedKarya = null;
+                }
+            }
+        }
+    </script>
+    <script>
+        function karyaPreview() {
+            return {
+                preview: [],
+                detailOpen: false,
+                selectedKarya: null,
+                async init() {
+                    try {
+                        const response = await fetch('/data/karya.json');
+                        if (!response.ok) throw new Error('Data karya tidak dapat dimuat');
+                        const data = await response.json();
+                        const works = data.karya || [];
+                        const ilmiah = works.filter(item => item.category === 'ilmiah').slice(0, 3);
+                        const poster = works.filter(item => item.category === 'poster').slice(0, 3);
+                        this.preview = [...ilmiah, ...poster];
+                    } catch (error) {
+                        console.error('Gagal memuat pratinjau karya:', error);
+                    }
+                },
+                openDetail(item) {
+                    this.selectedKarya = item;
+                    this.detailOpen = true;
+                    document.body.style.overflow = 'hidden';
+                },
+                closeDetail() {
+                    this.detailOpen = false;
+                    this.selectedKarya = null;
+                    document.body.style.overflow = '';
+                }
+            };
+        }
+    </script>
+    <script>
+        (() => {
+            const toggle = document.getElementById('theme-toggle');
+            const icon = toggle.querySelector('i');
+            const label = toggle.querySelector('.theme-toggle-label');
+            const storedTheme = localStorage.getItem('genesis-theme');
+            const initialTheme = storedTheme === 'dark' ? 'dark' : 'light';
+
+            function applyTheme(theme) {
+                document.documentElement.dataset.theme = theme;
+                const isDark = theme === 'dark';
+                icon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+                label.textContent = isDark ? 'Terang' : 'Gelap';
+                toggle.setAttribute('aria-label', isDark ? 'Aktifkan mode terang' : 'Aktifkan mode gelap');
+                document.querySelector('meta[name="theme-color"]').content = isDark ? '#0a1020' : '#fbf7f0';
+            }
+
+            applyTheme(initialTheme);
+            toggle.addEventListener('click', () => {
+                const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+                localStorage.setItem('genesis-theme', nextTheme);
+                applyTheme(nextTheme);
+            });
+        })();
+    </script>
+</body>
+
+</html>
